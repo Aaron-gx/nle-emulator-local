@@ -10,7 +10,8 @@
 ### 方式一：发布包（推荐，无需装任何环境）
 
 到 [Releases](https://github.com/Aaron-gx/nle-emulator-local/releases) 下载
-`物联网仿真平台-vX.Y.Z-win64.zip`，解压后**双击 `物联网仿真平台.exe`**：
+`nle-platform-vX.Y.Z-win64.zip`（当前版本 v1.0.1），解压后**双击包内的
+`物联网仿真平台.exe`**：
 
 - 首次运行自动建库并导入数据
 - 服务就绪后自动打开浏览器
@@ -106,15 +107,20 @@ site/                前端应用（教学平台 / 仿真平台 / 通行证 / �
 site_readable/       反格式化后的前端源码，便于二次开发
 backend/             后端服务
   ├─ server.mjs      API 服务
+  ├─ auth.mjs        登录态签发与校验
   ├─ db.mjs          数据库结构
   ├─ import.mjs      数据导入
   ├─ n2v.mjs         .N2V 工程包解密/加密
   ├─ verify.mjs      接口自检（30 项）
-  └─ offline-test.mjs 离线自检（17 项）
+  ├─ offline-test.mjs 离线自检（17 项）
+  └─ cleanup.mjs     运行时数据清理
 server/serve.mjs     静态服务与接口转发
 launcher/            一键启动器（Node SEA 打包为独立 exe，见 launcher/README.md）
+assets/              厂商桌面助手安装包（不入库，需自备，见上）
 data/                业务数据与教学素材
+tools/               构建与迁移脚本（反格式化、可移植素材、CDP 等）
 start.ps1            一键启动（源码方式）
+OFFLINE.md           离线部署与换机迁移说明
 ```
 
 ### 架构
